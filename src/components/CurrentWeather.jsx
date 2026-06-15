@@ -17,9 +17,16 @@ function AnimatedNumber({ value, suffix = '' }) {
   )
 }
 
-export default function CurrentWeather({ place, current, unitC = true }) {
+export default function CurrentWeather({ place, current, unitC = true, source = 'search' }) {
   const info = describeCode(current.weather_code)
   const isDay = current.is_day === 1
+
+  const badge =
+    source === 'gps'
+      ? { text: '📍 Your location', cls: 'badge-gps' }
+      : source === 'default'
+      ? { text: '⭐ Default city', cls: 'badge-default' }
+      : { text: '🔍 Search result', cls: 'badge-search' }
 
   return (
     <motion.section
@@ -34,6 +41,14 @@ export default function CurrentWeather({ place, current, unitC = true }) {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.15 }}
         >
+          <motion.span
+            className={`loc-badge ${badge.cls}`}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.25, type: 'spring', stiffness: 200, damping: 14 }}
+          >
+            {badge.text}
+          </motion.span>
           <h1 className="place">{place.name}</h1>
           <p className="place-sub">
             {[place.admin1, place.country].filter(Boolean).join(', ')}

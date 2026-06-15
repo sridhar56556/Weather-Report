@@ -29,14 +29,15 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
-  const load = useCallback(async (city) => {
+  // `source` marks where this place came from: 'gps' | 'search' | 'default'.
+  const load = useCallback(async (city, source = 'search') => {
     setLoading(true)
     setError(null)
     try {
       const forecast = await fetchForecast(city.latitude, city.longitude)
       setData(forecast)
       setHours(nextHours(forecast.hourly, forecast.current.time, 24))
-      setPlace(city)
+      setPlace({ ...city, source })
     } catch (e) {
       setError('Could not load weather. Check your connection and try again.')
     } finally {
@@ -57,11 +58,11 @@ export default function App() {
         async (pos) => {
           const { latitude, longitude } = pos.coords
           const city = await reverseGeocode(latitude, longitude)
-          load(city)
+          load(city, 'gps')
         },
         () => {
           if (!silent) setError('Location permission denied.')
-          if (fallback) load(fallback)
+          if (fallback) load(fallback, 'default')
           else setLoading(false)
         },
         { timeout: 10000 }
@@ -126,7 +127,7 @@ export default function App() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             >
-              <CurrentWeather place={place} current={data.current} />
+              <CurrentWeather place={place} current={data.current} source={place.source} />
               <Stats current={data.current} today={today} />
               <HourlyForecast hours={hours} />
               <DailyForecast daily={data.daily} />
@@ -140,7 +141,7 @@ export default function App() {
           animate={{ opacity: 0.7 }}
           transition={{ delay: 0.6 }}
         >
-          Data by Open-Meteo · Built with React + Framer Motion
+          Data by WeatherAPI.com · Built with React + Framer Motion
         </motion.footer>
       </main>
     </div>

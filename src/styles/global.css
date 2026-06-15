@@ -335,6 +335,27 @@ body {
   justify-content: space-between;
   align-items: flex-start;
 }
+.loc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+}
+.badge-gps {
+  background: linear-gradient(135deg, rgba(108, 182, 255, 0.4), rgba(108, 255, 196, 0.3));
+  border-color: rgba(150, 220, 255, 0.6);
+}
+.badge-search {
+  background: linear-gradient(135deg, rgba(255, 216, 107, 0.35), rgba(255, 126, 95, 0.3));
+  border-color: rgba(255, 200, 120, 0.5);
+}
 .place {
   font-size: 2.1rem;
   font-weight: 800;
